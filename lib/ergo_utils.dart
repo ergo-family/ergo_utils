@@ -9,9 +9,7 @@ library;
 // Context
 export 'src/context/context_extension.dart';
 export 'src/context/ergo_context.dart';
-
-// Time — added in a later step
-// export 'src/time/debounce_throttle.dart';
+export 'src/time/debounce.dart';
 
 // Values — added in a later step
 // export 'src/values/nullable_extensions.dart';
