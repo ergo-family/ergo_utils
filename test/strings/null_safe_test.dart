@@ -109,5 +109,83 @@ void main() {
         expect('hello'.orIfNullErgo('default'), 'hello');
       });
     });
+
+    group('orEmpty', () {
+      test('returns original for content', () {
+        expect('hello'.orEmpty, 'hello');
+        expect(' hello '.orEmpty, ' hello ');
+      });
+
+      test('returns empty string for null', () {
+        String? nullValue;
+        expect(nullValue.orEmpty, '');
+      });
+
+      test('returns empty string for empty and whitespace-only', () {
+        expect(''.orEmpty, '');
+        expect('   '.orEmpty, '');
+        expect('\n\t'.orEmpty, '');
+      });
+    });
+
+    group('orDash', () {
+      test('returns original for content', () {
+        expect('hello'.orDash, 'hello');
+        expect(' hello '.orDash, ' hello ');
+      });
+
+      test('returns em dash for null', () {
+        String? nullValue;
+        expect(nullValue.orDash, '—');
+      });
+
+      test('returns em dash for empty and whitespace-only', () {
+        expect(''.orDash, '—');
+        expect('   '.orDash, '—');
+        expect('\n'.orDash, '—');
+      });
+    });
+
+    group('ergoOrElse', () {
+      // ignore: deprecated_member_use_from_same_package
+      test('is an alias of orIfBlankErgo', () {
+        String? nullValue;
+        // ignore: deprecated_member_use_from_same_package
+        expect(nullValue.ergoOrElse('fallback'), 'fallback');
+        // ignore: deprecated_member_use_from_same_package
+        expect(''.ergoOrElse('fallback'), 'fallback');
+        // ignore: deprecated_member_use_from_same_package
+        expect('   '.ergoOrElse('fallback'), 'fallback');
+        // ignore: deprecated_member_use_from_same_package
+        expect('hello'.ergoOrElse('fallback'), 'hello');
+      });
+    });
+
+    group('ergoTrimmedOrNull', () {
+      test('trims content and returns it', () {
+        expect('  hello  '.ergoTrimmedOrNull, 'hello');
+        expect('a'.ergoTrimmedOrNull, 'a');
+        expect('  a b  '.ergoTrimmedOrNull, 'a b');
+      });
+
+      test('returns null for null input', () {
+        String? nullValue;
+        expect(nullValue.ergoTrimmedOrNull, isNull);
+      });
+
+      test('returns null for empty input', () {
+        expect(''.ergoTrimmedOrNull, isNull);
+      });
+
+      test('returns null for whitespace-only input', () {
+        expect('   '.ergoTrimmedOrNull, isNull);
+        expect('\n\t'.ergoTrimmedOrNull, isNull);
+        expect('  \r\n  '.ergoTrimmedOrNull, isNull);
+      });
+
+      test('preserves internal whitespace', () {
+        expect('  hello   world  '.ergoTrimmedOrNull, 'hello   world');
+      });
+    });
   });
 }
