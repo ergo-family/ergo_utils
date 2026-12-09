@@ -10,18 +10,4 @@ library;
 export 'src/context/context_extension.dart';
 export 'src/context/ergo_context.dart';
 export 'src/time/debounce.dart';
-
-// Values — added in a later step
-// export 'src/values/nullable_extensions.dart';
-
-// Strings — added in a later step
-// export 'src/strings/string_case.dart';
-// export 'src/strings/string_validate.dart';
-// export 'src/strings/string_format.dart';
-// export 'src/strings/string_convert.dart';
-// export 'src/strings/string_compare.dart';
-// export 'src/strings/string_encode.dart';
-// export 'src/strings/string_nullable.dart';
-
-// Spacing — added in a later step
-// export 'src/spacing/num_gap.dart';
+export 'src/values/nullable_extensions.dart';
