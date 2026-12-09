@@ -10,6 +10,7 @@ export 'src/context/context_extension.dart';
 export 'src/context/ergo_context.dart';
 export 'src/effects/effects.dart';
 export 'src/strings/casing.dart';
+export 'src/strings/comparison.dart';
 export 'src/strings/conversion.dart';
 export 'src/strings/formatting.dart';
 export 'src/strings/null_safe.dart';
