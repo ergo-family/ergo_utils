@@ -154,44 +154,4 @@ void main() {
       });
     });
   });
-
-  group('ErgoNullableStringValidateX', () {
-    group('isBlankErgo', () {
-      test('handles null, empty, and whitespace', () {
-        String? nullString;
-        expect(nullString.isBlankErgo, isTrue);
-        expect(''.isBlankErgo, isTrue);
-        expect('   '.isBlankErgo, isTrue);
-      });
-
-      test('handles content', () {
-        expect(' a '.isBlankErgo, isFalse);
-      });
-    });
-
-    group('isNotBlankErgo', () {
-      test('returns opposite of isBlankErgo', () {
-        String? nullString;
-        expect(nullString.isNotBlankErgo, isFalse);
-        expect(' a '.isNotBlankErgo, isTrue);
-      });
-    });
-
-    group('ergoIsNullOrEmpty', () {
-      test('handles null and empty', () {
-        String? nullString;
-        expect(nullString.ergoIsNullOrEmpty, isTrue);
-        expect(''.ergoIsNullOrEmpty, isTrue);
-        expect('  '.ergoIsNullOrEmpty, isFalse); // Only blank, not empty
-      });
-    });
-
-    group('ergoIsNotNullOrEmpty', () {
-      test('returns opposite', () {
-        String? nullString;
-        expect(nullString.ergoIsNotNullOrEmpty, isFalse);
-        expect(' '.ergoIsNotNullOrEmpty, isTrue);
-      });
-    });
-  });
 }

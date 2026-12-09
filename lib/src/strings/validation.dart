@@ -129,18 +129,3 @@ extension ErgoStringValidateX on String {
   /// Returns `true` for `"   "`, `"\n"`, and `""`.
   bool get ergoHasOnlyWhitespace => _whitespaceRegex.hasMatch(this);
 }
-
-/// Extensions for validating nullable strings.
-extension ErgoNullableStringValidateX on String? {
-  /// Whether this string is `null`, empty, or contains only whitespace.
-  bool get isBlankErgo => this == null || this!.ergoHasOnlyWhitespace;
-
-  /// The opposite of [isBlankErgo].
-  bool get isNotBlankErgo => !isBlankErgo;
-
-  /// Whether this string is `null` or empty.
-  bool get ergoIsNullOrEmpty => this == null || this!.isEmpty;
-
-  /// The opposite of [ergoIsNullOrEmpty].
-  bool get ergoIsNotNullOrEmpty => !ergoIsNullOrEmpty;
-}
