@@ -12,6 +12,7 @@ export 'src/effects/effects.dart';
 export 'src/strings/casing.dart';
 export 'src/strings/comparison.dart';
 export 'src/strings/conversion.dart';
+export 'src/strings/encoding.dart';
 export 'src/strings/formatting.dart';
 export 'src/strings/null_safe.dart';
 export 'src/strings/validation.dart';
