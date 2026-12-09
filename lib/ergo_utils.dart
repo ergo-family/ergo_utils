@@ -10,5 +10,6 @@ export 'src/context/context_extension.dart';
 export 'src/context/ergo_context.dart';
 export 'src/effects/effects.dart';
 export 'src/strings/casing.dart';
+export 'src/strings/validation.dart';
 export 'src/time/debounce.dart';
 export 'src/values/nullable_extensions.dart';
