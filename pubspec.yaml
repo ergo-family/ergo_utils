@@ -6,6 +6,13 @@ repository: https://github.com/ergo-family/ergo_utils
 homepage: https://github.com/ergo-family/ergo_utils
 issue_tracker: https://github.com/ergo-family/ergo_utils/issues
 
+topics:
+  - utilities
+  - string-utils
+  - async
+  - date-time
+  - collections
+
 environment:
   sdk: ^3.0.0
   flutter: ">=3.10.0"
