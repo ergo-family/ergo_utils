@@ -6,6 +6,7 @@
 /// `ergo_cupertino`.
 library;
 
+export 'src/async/async_helpers.dart';
 export 'src/context/context_extension.dart';
 export 'src/context/ergo_context.dart';
 export 'src/effects/effects.dart';
