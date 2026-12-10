@@ -11,6 +11,7 @@ export 'src/collections/iterables.dart';
 export 'src/collections/maps.dart';
 export 'src/context/context_extension.dart';
 export 'src/context/ergo_context.dart';
+export 'src/dates/date_helpers.dart';
 export 'src/effects/effects.dart';
 export 'src/numbers/numeric.dart';
 export 'src/spacing/num_gap.dart';
