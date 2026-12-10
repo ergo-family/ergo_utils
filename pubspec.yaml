@@ -1,6 +1,6 @@
 name: ergo_utils
 description: "UI-kit agnostic Flutter utilities. Zero dependencies. Context accessors, strings, numbers, effects, and time helpers that eliminate daily boilerplate."
-version: 1.0.0
+version: 1.1.0
 
 repository: https://github.com/ergo-family/ergo_utils
 homepage: https://github.com/ergo-family/ergo_utils

@@ -1,7 +1,7 @@
 # ergo_utils
 
 [![pub package](https://img.shields.io/pub/v/ergo_utils.svg)](https://pub.dev/packages/ergo_utils)
-[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://github.com/ergo-family/ergo_utils/blob/main/LICENSE)
 
 A lightweight, UI-kit-agnostic foundation package for Flutter that eliminates daily boilerplate.
 
@@ -21,6 +21,10 @@ A lightweight, UI-kit-agnostic foundation package for Flutter that eliminates da
   - [Null-Safe Values](#null-safe-values)
   - [Time (Debounce & Throttle)](#time-debounce--throttle)
   - [Spacing](#spacing)
+  - [Async & Flow Control](#async--flow-control)
+  - [Collections](#collections)
+  - [Dates & Times](#dates--times)
+  - [Frame Helpers](#frame-helpers)
 - [License](#license)
 
 ---
@@ -277,6 +281,49 @@ Replace verbose `SizedBox` widgets with readable numeric extensions:
 | `12.hGapErgo` | `SizedBox(width: 12)`  |
 
 ---
+
+### Async & Flow Control
+
+Handle network requests and async logic safely without third-party packages.
+
+| Function / Method                         | Description                                                              |
+| :---------------------------------------- | :----------------------------------------------------------------------- |
+| `ergoRetry(action, {maxAttempts, delay})` | Retries a failing `Future` up to `maxAttempts` times with a delay.       |
+| `future.ergoTimeoutOrNull(duration)`      | Resolves to `null` if the future times out, avoiding `TimeoutException`. |
+
+---
+
+### Collections
+
+Safe lookups, grouping, and index access for `Iterable`, `List`, and `Map`.
+
+| Method                                | Description                                                     |
+| :------------------------------------ | :-------------------------------------------------------------- |
+| `iterable.ergoFirstWhereOrNull(test)` | Returns the first matching element or `null` (no `StateError`). |
+| `iterable.ergoGroupBy(keySelector)`   | Groups elements into a `Map<K, List<T>>`.                       |
+| `list.ergoGetOrNull(index)`           | Returns the element at `index` or `null` (no `RangeError`).     |
+| `map.ergoGetOrDefault(key, fallback)` | Safely retrieves a map value with a typed fallback.             |
+
+---
+
+### Dates & Times
+
+Human-readable relative formatting and safe calendar comparisons.
+
+| Method                      | Description / Example                                             |
+| :-------------------------- | :---------------------------------------------------------------- |
+| `date.ergoTimeAgo()`        | Relative time string (e.g., `"Just now"`, `"5m ago"`, `"In 2d"`). |
+| `date.ergoIsToday()`        | Returns `true` if the date is today (ignores time).               |
+| `date.ergoIsYesterday()`    | Returns `true` if the date was yesterday.                         |
+| `date.ergoIsSameDay(other)` | Returns `true` if both dates fall on the same calendar day.       |
+
+---
+
+### Frame Helpers
+
+| Function                   | Description                                                                         |
+| :------------------------- | :---------------------------------------------------------------------------------- |
+| `ergoAfterFrame(callback)` | Runs a callback after the current UI frame is fully rendered. Safe for `initState`. |
 
 ## License
 

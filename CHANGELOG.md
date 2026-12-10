@@ -1,3 +1,11 @@
+## 1.1.0
+
+- Added Async helpers: `ergoRetry` and `Future.ergoTimeoutOrNull`.
+- Added Collections helpers: `ergoFirstWhereOrNull`, `ergoGroupBy`, `ergoGetOrNull`, and `ergoGetOrDefault`.
+- Added Date helpers: `ergoTimeAgo`, `ergoIsToday`, `ergoIsYesterday`, `ergoIsSameDay`.
+- Added Widget helpers: `ergoAfterFrame`.
+- Fixed pub.dev URL validation by making the GitHub repository public.
+
 ## 1.0.0
 
 - Initial release of `ergo_utils`.
