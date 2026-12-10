@@ -111,7 +111,7 @@ extension ErgoEffectsX on ErgoContext {
       barrierLabel: 'Dialog',
       barrierColor: barrierColor,
       transitionDuration: transitionDuration,
-      pageBuilder: (ctx, _, _) => builder(ctx),
+      pageBuilder: (ctx, _, __) => builder(ctx),
       transitionBuilder: (ctx, anim1, _, child) {
         return FadeTransition(
           opacity: anim1,
@@ -149,13 +149,12 @@ extension ErgoEffectsX on ErgoContext {
       barrierLabel: 'Bottom Sheet',
       barrierColor: barrierColor,
       transitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (ctx, _, _) {
+      pageBuilder: (ctx, _, __) {
         return Align(
           alignment: Alignment.bottomCenter,
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              maxHeight:
-                  MediaQuery.of(ctx).size.height *
+              maxHeight: MediaQuery.of(ctx).size.height *
                   (isScrollControlled ? 0.9 : 0.5),
             ),
             child: builder(ctx),

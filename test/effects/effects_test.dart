@@ -12,7 +12,7 @@ void main() {
         builder: (context, _) => child,
         pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
           settings: settings,
-          pageBuilder: (c, _, _) => builder(c),
+          pageBuilder: (c, _, __) => builder(c),
         ),
       );
     }

@@ -1,11 +1,14 @@
 name: ergo_utils
-description: "A new Flutter package project."
-version: 0.0.1
-homepage:
+description: "UI-kit agnostic Flutter utilities. Zero dependencies. Context accessors, strings, numbers, effects, and time helpers that eliminate daily boilerplate."
+version: 1.0.0
+
+repository: https://github.com/ergo-family/ergo_utils
+homepage: https://github.com/ergo-family/ergo_utils
+issue_tracker: https://github.com/ergo-family/ergo_utils/issues
 
 environment:
-  sdk: ^3.14.0
-  flutter: ">=1.17.0"
+  sdk: ^3.0.0
+  flutter: ">=3.10.0"
 
 dependencies:
   flutter:
