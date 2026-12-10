@@ -7,6 +7,7 @@ void main() {
 
 /// A minimal [WidgetsApp] proving `ergo_utils` runs on pure `flutter/widgets`.
 class ErgoExampleApp extends StatelessWidget {
+  /// Creates the example app.
   const ErgoExampleApp({super.key});
 
   @override
@@ -87,11 +88,10 @@ class _PaletteScope extends InheritedWidget {
       palette != oldWidget.palette;
 }
 
-// ---------------------------------------------------------------------------
-// Main Page
-// ---------------------------------------------------------------------------
-
+/// The home page demonstrating the utilities.
 class ExampleHomePage extends StatefulWidget {
+  /// Creates the example page.
+
   const ExampleHomePage({super.key});
 
   @override

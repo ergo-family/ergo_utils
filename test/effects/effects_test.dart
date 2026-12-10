@@ -289,7 +289,7 @@ void main() {
             Builder(
               builder: (ctx) => GestureDetector(
                 onTap: () {
-                  ctx.ergo.sheet(
+                  ctx.ergo.sheet<void>(
                     isScrollControlled: true,
                     builder: (c) => const SizedBox.expand(),
                   );

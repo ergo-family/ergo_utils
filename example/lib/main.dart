@@ -3,7 +3,9 @@ import 'package:flutter/widgets.dart';
 
 void main() => runApp(const ErgoExampleApp());
 
+/// The main application widget for the Ergo Utils example.
 class ErgoExampleApp extends StatelessWidget {
+  /// Creates the example app.
   const ErgoExampleApp({super.key});
 
   @override
@@ -19,7 +21,9 @@ class ErgoExampleApp extends StatelessWidget {
   }
 }
 
+/// The home page demonstrating the utilities.
 class ExamplePage extends StatelessWidget {
+  /// Creates the example page.
   const ExamplePage({super.key});
 
   @override
