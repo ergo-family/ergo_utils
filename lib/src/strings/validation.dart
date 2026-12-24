@@ -34,6 +34,8 @@ extension ErgoStringValidateX on String {
 
   static final _whitespaceRegex = RegExp(r'^\s*$');
 
+  static final _ipv6HexPattern = RegExp(r'^[0-9a-fA-F]{1,4}$');
+
   /// Whether this string is a valid email address.
   ///
   /// Uses a pragmatic RFC 5322 subset that covers 99% of real-world emails
@@ -128,4 +130,67 @@ extension ErgoStringValidateX on String {
   ///
   /// Returns `true` for `"   "`, `"\n"`, and `""`.
   bool get ergoHasOnlyWhitespace => _whitespaceRegex.hasMatch(this);
+
+  /// Whether this string is a valid IPv4 or IPv6 address.
+  ///
+  /// IPv4: four octets (0–255) separated by `.`, no leading zeros.
+  /// IPv6: full or compressed forms (`::1`, `2001:db8::1`, `::ffff:192.168.1.1`).
+  ///
+  /// ```dart
+  /// '192.168.1.1'.ergoIsValidIp;   // true
+  /// '::1'.ergoIsValidIp;           // true
+  /// '999.999.999.999'.ergoIsValidIp; // false
+  /// ```
+  bool get ergoIsValidIp => _isValidIpv4(this) || _isValidIpv6(this);
+
+  static bool _isValidIpv4(String input) {
+    if (input.trim() != input) return false;
+    final parts = input.split('.');
+    if (parts.length != 4) return false;
+    for (final part in parts) {
+      if (part.isEmpty) return false;
+      if (part.length > 1 && part.startsWith('0')) return false;
+      final value = int.tryParse(part);
+      if (value == null || value < 0 || value > 255) return false;
+    }
+    return true;
+  }
+
+  static bool _isValidIpv6(String input) {
+    if (input.isEmpty) return false;
+    if (input.trim() != input) return false;
+
+    // Handle IPv4-mapped IPv6 (e.g., ::ffff:192.168.1.1)
+    if (input.contains('.')) {
+      final lastColon = input.lastIndexOf(':');
+      if (lastColon == -1) return false;
+      final ipv4Part = input.substring(lastColon + 1);
+      if (!_isValidIpv4(ipv4Part)) return false;
+      final ipv6Part = input.substring(0, lastColon);
+      return _isValidIpv6('$ipv6Part:0:0');
+    }
+
+    // '::' can appear at most once
+    final doubleColonMatches = '::'.allMatches(input).length;
+    if (doubleColonMatches > 1) return false;
+
+    // ':::' is always invalid
+    if (input.contains(':::')) return false;
+
+    final hasDoubleColon = doubleColonMatches == 1;
+    final parts = input.split(':');
+    final nonEmptyParts = parts.where((p) => p.isNotEmpty).toList();
+
+    if (hasDoubleColon) {
+      if (nonEmptyParts.length > 7) return false;
+    } else {
+      if (parts.length != 8) return false;
+    }
+
+    for (final part in nonEmptyParts) {
+      if (!_ipv6HexPattern.hasMatch(part)) return false;
+    }
+
+    return true;
+  }
 }
