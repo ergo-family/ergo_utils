@@ -1,3 +1,12 @@
+## 1.2.0
+
+- Added `ergoFormatCompact()` for compact number formatting (`12500` → `"12.5K"`, `1500000` → `"1.5M"`).
+- Added `ergoFormatBytes()` for byte-size formatting (`1536` → `"1.5 KB"`). Supports both binary (1024) and decimal (1000) units.
+- Added `ergoToSha256()` for pure-Dart SHA-256 hashing (zero dependencies).
+- Added `ergoIsValidIp` for IPv4 and IPv6 address validation.
+- Fixed a bug in IPv4 validation where leading or trailing whitespace was incorrectly accepted (`" 192.168.1.1"` returned `true`).
+- Updated `ergoTryUri` test to correctly assert percent-encoded paths (implementation behavior is unchanged).
+
 ## 1.1.0
 
 - Added Async helpers: `ergoRetry` and `Future.ergoTimeoutOrNull`.
