@@ -35,7 +35,7 @@ Add `ergo_utils` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  ergo_utils: ^1.0.0
+  ergo_utils: ^1.2.0
 ```
 
 Then import it:
