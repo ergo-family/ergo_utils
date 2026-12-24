@@ -82,10 +82,8 @@ extension ErgoStringFormatX on String {
   String ergoInitials({int count = 2}) {
     if (isEmpty) return '';
 
-    final words = trim()
-        .split(RegExp(r'\s+'))
-        .where((w) => w.isNotEmpty)
-        .take(count);
+    final words =
+        trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(count);
 
     return words.map((w) => w[0].toUpperCase()).join();
   }

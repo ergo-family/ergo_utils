@@ -132,7 +132,7 @@ void main() {
       test('accepts correctly percent-encoded spaces', () {
         final uri = 'http://example.com/a%20b'.ergoTryUri;
         expect(uri, isNotNull);
-        expect(uri!.path, '/a b');
+        expect(uri!.path, '/a%20b');
       });
 
       test('trims surrounding whitespace before parsing', () {
