@@ -154,4 +154,73 @@ void main() {
       });
     });
   });
+
+  group('ergoIsValidIp', () {
+    group('IPv4', () {
+      test('valid', () {
+        expect('0.0.0.0'.ergoIsValidIp, isTrue);
+        expect('192.168.1.1'.ergoIsValidIp, isTrue);
+        expect('255.255.255.255'.ergoIsValidIp, isTrue);
+      });
+
+      test('invalid', () {
+        expect('256.0.0.1'.ergoIsValidIp, isFalse);
+        expect('192.168.1'.ergoIsValidIp, isFalse);
+        expect('192.168.1.1.1'.ergoIsValidIp, isFalse);
+        expect('01.02.03.04'.ergoIsValidIp, isFalse);
+        expect('192.168.1.1:8080'.ergoIsValidIp, isFalse);
+        expect(''.ergoIsValidIp, isFalse);
+      });
+    });
+
+    group('IPv6', () {
+      test('valid full form', () {
+        expect('2001:0db8:85a3:0000:0000:8a2e:0370:7334'.ergoIsValidIp, isTrue);
+      });
+
+      test('valid compressed', () {
+        expect('::1'.ergoIsValidIp, isTrue);
+        expect('::'.ergoIsValidIp, isTrue);
+        expect('2001:db8::1'.ergoIsValidIp, isTrue);
+        expect('fe80::'.ergoIsValidIp, isTrue);
+      });
+
+      test('valid IPv4-mapped', () {
+        expect('::ffff:192.168.1.1'.ergoIsValidIp, isTrue);
+      });
+
+      test('invalid — multiple ::', () {
+        expect('1::2::3'.ergoIsValidIp, isFalse);
+        expect('::1::'.ergoIsValidIp, isFalse);
+      });
+
+      test('invalid — triple colon', () {
+        expect('2001:db8:::1'.ergoIsValidIp, isFalse);
+      });
+
+      test('invalid — too many groups', () {
+        expect('1:2:3:4:5:6:7:8:9'.ergoIsValidIp, isFalse);
+        expect('1:2:3:4:5:6:7:8::'.ergoIsValidIp, isFalse);
+        expect('::1:2:3:4:5:6:7:8'.ergoIsValidIp, isFalse);
+      });
+
+      test('invalid — too few groups without ::', () {
+        expect('1:2:3:4:5:6:7'.ergoIsValidIp, isFalse);
+      });
+
+      test('invalid — bad hex', () {
+        expect('gggg::1'.ergoIsValidIp, isFalse);
+        expect('2001:db8::xyz'.ergoIsValidIp, isFalse);
+      });
+
+      test('invalid — whitespace', () {
+        expect(' 192.168.1.1'.ergoIsValidIp, isFalse);
+        expect('::1 '.ergoIsValidIp, isFalse);
+      });
+
+      test('invalid — zone ID', () {
+        expect('fe80::1%eth0'.ergoIsValidIp, isFalse);
+      });
+    });
+  });
 }
