@@ -15,7 +15,7 @@ class ErgoExampleApp extends StatelessWidget {
       home: const ExamplePage(),
       pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
         settings: settings,
-        pageBuilder: (_, __, ___) => builder(context),
+        pageBuilder: (routeContext, _, __) => builder(routeContext),
       ),
     );
   }
@@ -53,17 +53,30 @@ class ExamplePage extends StatelessWidget {
                 ),
                 24.vGapErgo,
 
-                // ---- Strings ----
+                // ---- Strings (1.0.0) ----
                 _row('casing', 'hello world'.ergoTitleCase),
                 _row('validate', '${'user@mail.com'.ergoIsEmail}'),
                 _row('mask', '1234567890'.ergoMask(visibleEnd: 4)),
                 _row('null-safe', 'hi'.orEmpty),
                 16.vGapErgo,
 
-                // ---- Numbers ----
+                // ---- Strings (1.2.0 — new) ----
+                _row('sha256', 'hello'.ergoToSha256()),
+                _row('isValidIp', '${'192.168.1.1'.ergoIsValidIp}'),
+                _row('isValidIp', '${'::1'.ergoIsValidIp}'),
+                16.vGapErgo,
+
+                // ---- Numbers (1.0.0) ----
                 _row('comma', 1234567.ergoToCommaString()),
                 _row('percent', 0.456.ergoToPercent()),
                 _row('round', '${3.14159.ergoRoundTo(2)}'),
+                16.vGapErgo,
+
+                // ---- Numbers (1.2.0 — new) ----
+                _row('compact', 12500.ergoFormatCompact()),
+                _row('compact', 1500000.ergoFormatCompact()),
+                _row('bytes', 1536.ergoFormatBytes()),
+                _row('bytes', 1048576.ergoFormatBytes()),
                 16.vGapErgo,
 
                 // ---- Values ----
